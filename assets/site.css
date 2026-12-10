@@ -133,37 +133,55 @@ a { color: inherit; text-decoration: none; }
 .sub a:hover { border-bottom-color: var(--ink); }
 a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 
-/* ── the sequence — the second sheet ────────────────────── */
-.sheet.seq { min-height: 0; padding-top: 0; }
-.seq .frame { min-height: 0; }
-.seq-body { padding: 8px 40px 0; }
-.seq ol { list-style: none; margin: 0; padding: 0; }
-.seq li {
-  display: grid;
-  grid-template-columns: 72px minmax(180px, 280px) 1fr;
-  gap: 0 28px;
-  align-items: baseline;
-  padding: 26px 0;
-  border-bottom: 1px dashed var(--hair);
-}
-.seq li:last-child { border-bottom: 2px solid var(--ink); }
-.seq li svg { width: 52px; height: 22px; align-self: center; overflow: visible; }
-.seq li svg ellipse { fill: none; stroke: var(--ink); stroke-width: 1; }
-.seq li svg circle  { fill: var(--ink); }
-.seq h2 {
-  margin: 0;
-  font: 500 13px/1.4 var(--mono);
-  letter-spacing: .16em; text-transform: uppercase;
-}
-.seq p {
-  margin: 0; max-width: 46ch;
-  font-size: 19px; line-height: 1.5; color: rgba(27, 38, 64, .82);
-  font-variation-settings: "opsz" 18;
-}
+/* ── the page's foot, under the last sheet ─────────────────── */
 .foot {
   display: flex; justify-content: space-between; gap: 16px;
-  padding: 18px 40px 22px;
+  margin: 0 40px; padding: 18px 0 22px; border-top: 2px solid var(--ink);
   font: 400 10.5px/1.4 var(--mono); letter-spacing: .14em; color: var(--ink-soft);
+}
+
+/* ── what VORA is — the entry layer, the second sheet (the five stages it replaced retired 2026-12-10) ── */
+.sheet.def { min-height: 0; padding-top: 0; }
+.def .frame { min-height: 0; }
+.def-body { padding: 56px 40px 52px; max-width: 980px; }
+.def-lead {
+  margin: 0; max-width: 24ch;
+  font-size: clamp(30px, 3.4vw, 48px); line-height: 1.12; letter-spacing: -.01em;
+  font-variation-settings: "opsz" 60;
+}
+.def-text {
+  margin: 26px 0 0; max-width: 56ch;
+  font-size: 19px; line-height: 1.55; color: rgba(27, 38, 64, .82);
+  font-variation-settings: "opsz" 18;
+}
+.def-h {
+  margin: 52px 0 0; padding-bottom: 12px; border-bottom: 2px solid var(--ink);
+  font: 500 11.5px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft);
+}
+.def-layers, .def-not { list-style: none; margin: 0; padding: 0; }
+.def-layers li {
+  display: grid; grid-template-columns: 72px minmax(140px, 200px) 1fr; gap: 0 28px; align-items: baseline;
+  padding: 22px 0; border-bottom: 1px dashed var(--hair);
+}
+.def-layers li svg { width: 52px; height: 22px; align-self: center; overflow: visible; }
+.def-layers li svg ellipse { fill: none; stroke: var(--ink); stroke-width: 1; }
+.def-layers h3 { margin: 0; font: 500 13px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+.def-layers p, .def-not li, .def-close {
+  margin: 0; max-width: 58ch;
+  font-size: 18px; line-height: 1.55; color: rgba(27, 38, 64, .82);
+  font-variation-settings: "opsz" 18;
+}
+.def-not li { padding: 16px 0; border-bottom: 1px dashed var(--hair); }
+.def-not b, .def-close b { font-weight: 500; color: var(--ink); }
+.def-not b { color: var(--accent); }
+.def-close { margin-top: 26px; }
+.def-close + .def-close { margin-top: 14px; }
+
+@media (max-width: 1039px) {
+  .def-body { padding: 36px 20px 36px; }
+  .def-layers li { grid-template-columns: 52px 1fr; gap: 8px 14px; padding: 20px 0; }
+  .def-layers li p { grid-column: 2; font-size: 17px; }
+  .def-not li, .def-close, .def-text { font-size: 17px; }
 }
 
 /* ── 404 ────────────────────────────────────────────────── */
@@ -172,10 +190,7 @@ a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 .lost h1 { margin: 0; font-weight: 400; font-size: clamp(30px, 4vw, 52px); }
 
 @media (max-width: 1039px) {
-  .seq-body { padding: 0 20px; }
-  .seq li { grid-template-columns: 52px 1fr; gap: 10px 14px; padding: 22px 0; }
-  .seq li p { grid-column: 2; font-size: 17px; }
-  .foot { padding: 16px 20px 20px; flex-direction: column; }
+  .foot { margin: 0 20px; padding: 16px 0 20px; flex-direction: column; }
   .lost .field { padding: 24px 20px; }
   .lost .rule { margin: 16px -20px 14px; }
 }
